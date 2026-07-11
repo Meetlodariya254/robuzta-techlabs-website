@@ -418,6 +418,39 @@
     });
   }
 
+  /* ── Real-time Store Status (Open / Closed) ───────────── */
+  function initRealTimeStatus() {
+    const heroTag = document.querySelector('.hero-tag');
+    if (!heroTag) return;
+
+    const dotEl = heroTag.querySelector('.hero-tag-dot');
+    const textEl = heroTag.querySelector('.hero-tag-text');
+    if (!dotEl || !textEl) return;
+
+    function updateStatus() {
+      const nowIST = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+      const hour = nowIST.getHours();
+      const isOpen = hour >= 11 && hour < 19;
+
+      if (isOpen) {
+        heroTag.classList.remove('closed');
+        dotEl.classList.remove('closed');
+        textEl.classList.remove('closed');
+        textEl.textContent = 'Open · 11 AM – 7 PM · South Bopal, Ahmedabad';
+        heroTag.setAttribute('aria-label', 'Currently open for repairs');
+      } else {
+        heroTag.classList.add('closed');
+        dotEl.classList.add('closed');
+        textEl.classList.add('closed');
+        textEl.textContent = 'Closed';
+        heroTag.setAttribute('aria-label', 'Currently closed for repairs');
+      }
+    }
+
+    updateStatus();
+    setInterval(updateStatus, 30000);
+  }
+
   /* ── Entry Point ──────────────────────────────────────── */
   function init() {
     initAOS();
@@ -428,6 +461,7 @@
     initForms();
     initSmoothScroll();
     initServiceTabs();
+    initRealTimeStatus();
   }
 
   window._reinitMainComponents = init;

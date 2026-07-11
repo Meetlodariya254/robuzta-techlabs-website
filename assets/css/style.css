@@ -22,6 +22,8 @@
   --c-copper-dim:   hsla(22, 90%, 52%, 0.15);
   --c-green:        hsl(155, 75%, 46%);
   --c-green-dim:    hsla(155, 75%, 46%, 0.15);
+  --c-red:          hsl(0, 75%, 55%);
+  --c-red-dim:      hsla(0, 75%, 55%, 0.15);
   --c-text:         hsl(220, 18%, 94%);
   --c-text-muted:   hsl(220, 12%, 60%);
   --c-text-faint:   hsl(220, 10%, 42%);
@@ -792,6 +794,12 @@ h1, h2, h3, h4, h5, h6 {
   border-radius: var(--r-full);
   padding: var(--s-1) var(--s-4);
   margin-bottom: var(--s-6);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.hero-tag.closed {
+  background: var(--c-red-dim);
+  border-color: hsla(0,75%,55%,0.3);
 }
 
 .hero-tag-dot {
@@ -802,11 +810,21 @@ h1, h2, h3, h4, h5, h6 {
   animation: pulse-green 2s ease-in-out infinite;
 }
 
+.hero-tag-dot.closed {
+  background: var(--c-red);
+  animation: pulse-red 2s ease-in-out infinite;
+}
+
 .hero-tag-text {
   font-family: var(--f-mono);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   color: var(--c-green);
+  transition: color 0.3s ease;
+}
+
+.hero-tag-text.closed {
+  color: var(--c-red);
 }
 
 .hero-title {
@@ -2144,6 +2162,11 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ── Animations ───────────────────────────────────────────── */
 @keyframes pulse-green {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.85); }
+}
+
+@keyframes pulse-red {
   0%, 100% { opacity: 1; transform: scale(1); }
   50%       { opacity: 0.6; transform: scale(0.85); }
 }
