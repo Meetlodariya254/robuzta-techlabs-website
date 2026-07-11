@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Page Not Found — Robuzta Techlabs</title>
+  <meta name="description" content="The page you're looking for doesn't exist. Return to Robuzta Techlabs and book your device repair.">
+  <meta name="robots" content="noindex, follow">
+
+  <link rel="icon"             href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon"             href="assets/images/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <style>
+    /* Animated circuit lines on 404 */
+    .circuit-404 {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .circuit-404 svg {
+      width: 100%;
+      height: 100%;
+      opacity: 0.05;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="header-placeholder"></div>
+
+  <!-- Decorative circuit background -->
+  <div class="circuit-404" aria-hidden="true">
+    <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+      <line x1="0" y1="150" x2="800" y2="150" stroke="hsl(213,88%,52%)" stroke-width="1"/>
+      <line x1="0" y1="450" x2="800" y2="450" stroke="hsl(22,90%,52%)" stroke-width="1"/>
+      <line x1="200" y1="0" x2="200" y2="600" stroke="hsl(213,88%,52%)" stroke-width="1"/>
+      <line x1="600" y1="0" x2="600" y2="600" stroke="hsl(22,90%,52%)" stroke-width="1"/>
+      <circle cx="200" cy="150" r="6" fill="hsl(213,88%,52%)"/>
+      <circle cx="600" cy="150" r="6" fill="hsl(213,88%,52%)"/>
+      <circle cx="200" cy="450" r="6" fill="hsl(22,90%,52%)"/>
+      <circle cx="600" cy="450" r="6" fill="hsl(22,90%,52%)"/>
+    </svg>
+  </div>
+
+  <main id="main-content" style="position:relative;z-index:1">
+    <div class="page-404">
+      <div class="container text-center">
+
+        <p class="label" style="color:var(--c-copper);margin-bottom:var(--s-4)">Error Code</p>
+        <p class="error-code" aria-label="404 error">404</p>
+
+        <h1 class="heading-2" style="margin-bottom:var(--s-4)">
+          This Page Got<br>Sent for Repair
+        </h1>
+        <p class="body-lg" style="color:var(--c-text-muted);max-width:40ch;margin:0 auto var(--s-8)">
+          The page you're looking for doesn't exist, or was moved. Don't worry — our homepage is just one click away.
+        </p>
+
+        <div style="display:flex;gap:var(--s-4);justify-content:center;flex-wrap:wrap">
+          <a href="index.html" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            Back to Home
+          </a>
+          <a href="contact.html" class="btn btn-secondary btn-lg">
+            Book a Repair
+          </a>
+        </div>
+
+        <div style="margin-top:var(--s-12);display:flex;flex-direction:column;align-items:center;gap:var(--s-3)">
+          <p style="font-family:var(--f-mono);font-size:.75rem;color:var(--c-text-faint)">Or jump directly to:</p>
+          <nav aria-label="404 page navigation" style="display:flex;flex-wrap:wrap;gap:var(--s-3);justify-content:center">
+            <a href="services.html" class="footer-link">Services</a>
+            <a href="about.html" class="footer-link">About Us</a>
+            <a href="blog.html" class="footer-link">Blog</a>
+            <a href="tel:+919992452459" class="footer-link">
+              <i class="fa-solid fa-phone" aria-hidden="true"></i> +91 999 245 2459
+            </a>
+          </nav>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/components.js" defer></script>
+</body>
+</html>

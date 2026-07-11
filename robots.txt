@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Disallow admin or non-public files
+Disallow: /assets/components/
+
+Sitemap: https://robuzta.com/sitemap.xml

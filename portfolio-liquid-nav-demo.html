@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Liquid Active Navigation Indicator — Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090A0F;
+      --nav-bg: #0F1117;
+      --primary: #2563EB;
+      --primary-gradient: linear-gradient(180deg, #3B82F6 0%, #2563EB 50%, #1D4ED8 100%);
+      --text-main: #FFFFFF;
+      --text-muted: #9CA3AF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 10%, #1a2035 0%, var(--bg-dark) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      overflow-x: hidden;
+    }
+
+    .showcase-header {
+      text-align: center;
+      max-width: 680px;
+      margin-bottom: 48px;
+    }
+
+    .showcase-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(37, 99, 235, 0.15);
+      color: #60A5FA;
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .showcase-header h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #94A3B8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .showcase-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    /* Static Dark Navbar Container (#0F1117) */
+    .portfolio-navbar {
+      position: relative;
+      height: 58px;
+      padding: 0 10px;
+      background: var(--nav-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .nav-list {
+      position: relative;
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 4px;
+    }
+
+    /* Individual Navigation Items */
+    .nav-item {
+      position: relative;
+      z-index: 2;
+    }
+
+    .nav-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 20px; /* Horizontal 20px (18-22px), Vertical 9px (8-10px) */
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .nav-button:hover {
+      color: #E5E7EB;
+    }
+
+    .nav-button:active {
+      transform: scale(0.97);
+    }
+
+    .nav-button.active {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Liquid Active Capsule Floating Wrapper */
+    .liquid-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      will-change: transform, width, left;
+      transition:
+        left 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Viscous Liquid Capsule Body */
+    .liquid-capsule {
+      position: relative;
+      width: 100%;
+      height: calc(100% - 6px);
+      border-radius: 9999px;
+      background: var(--primary-gradient);
+      opacity: 0.95;
+      box-shadow:
+        0 0 16px rgba(37, 99, 235, 0.45),
+        0 4px 12px rgba(37, 99, 235, 0.35),
+        inset 0 1.5px 3px rgba(255, 255, 255, 0.4),
+        inset 0 -2px 5px rgba(15, 23, 42, 0.45);
+      transform-origin: center center;
+      will-change: transform, border-radius;
+      overflow: hidden;
+      animation: breathing 5.5s ease-in-out infinite;
+    }
+
+    /* Glossy Top Sheen Reflection */
+    .liquid-gloss {
+      position: absolute;
+      top: 2px;
+      left: 10px;
+      right: 10px;
+      height: 36%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.12) 60%, transparent 100%);
+      border-top-left-radius: 9999px;
+      border-top-right-radius: 9999px;
+      pointer-events: none;
+    }
+
+    /* Internal Ripple Ring */
+    .liquid-capsule::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      0%   { transform: scale(0.35); opacity: 0.65; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    /* Morphing Stretch Animations */
+    @keyframes stretch-right-short {
+      0%   { transform: scaleX(1) scaleY(1); border-radius: 9999px; }
+      35%  { transform: scaleX(1.35) scaleY(0.88) skewX(6deg); border-radius: 40px; }
+      75%  { transform: scaleX(0.95) scaleY(1.05) skewX(-2deg); border-radius: 9999px; }
+      100% { transform: scaleX(1) scaleY(1) skewX(0deg); border-radius: 9999px; }
+    }
+
+    @keyframes stretch-left-short {
+      0%   { transform: scaleX(1) scaleY(1); border-radius: 9999px; }
+      35%  { transform: scaleX(1.35) scaleY(0.88) skewX(-6deg); border-radius: 40px; }
+      75%  { transform: scaleX(0.95) scaleY(1.05) skewX(2deg); border-radius: 9999px; }
+      100% { transform: scaleX(1) scaleY(1) skewX(0deg); border-radius: 9999px; }
+    }
+
+    @keyframes stretch-right-long {
+      0%   { transform: scaleX(1) scaleY(1); border-radius: 9999px; }
+      35%  { transform: scaleX(1.52) scaleY(0.82) skewX(10deg); border-radius: 36px; }
+      75%  { transform: scaleX(0.92) scaleY(1.08) skewX(-3deg); border-radius: 9999px; }
+      100% { transform: scaleX(1) scaleY(1) skewX(0deg); border-radius: 9999px; }
+    }
+
+    @keyframes stretch-left-long {
+      0%   { transform: scaleX(1) scaleY(1); border-radius: 9999px; }
+      35%  { transform: scaleX(1.52) scaleY(0.82) skewX(-10deg); border-radius: 36px; }
+      75%  { transform: scaleX(0.92) scaleY(1.08) skewX(3deg); border-radius: 9999px; }
+      100% { transform: scaleX(1) scaleY(1) skewX(0deg); border-radius: 9999px; }
+    }
+
+    @keyframes breathing {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.01); }
+    }
+
+    .moving-right-short { animation: stretch-right-short 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .moving-left-short  { animation: stretch-left-short 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .moving-right-long  { animation: stretch-right-long 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .moving-left-long   { animation: stretch-left-long 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .moving-right-short::after,
+    .moving-left-short::after,
+    .moving-right-long::after,
+    .moving-left-long::after {
+      animation: ripple 0.52s ease-out;
+    }
+
+    /* Interactive Testing Controls below */
+    .showcase-controls {
+      margin-top: 60px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 16px 24px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .control-btn {
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #E5E7EB;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .control-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="showcase-header">
+    <span class="showcase-badge">Premium Apple & Linear UI Aesthetic</span>
+    <h1>Liquid-Style Active Navigation</h1>
+    <p>
+      An award-winning viscous gel capsule that stretches and compresses between active tabs
+      while leaving the dark #0F1117 navbar completely stationary.
+    </p>
+  </div>
+
+  <!-- The Static Navbar (#0F1117, 58px compact height) -->
+  <nav class="portfolio-navbar" aria-label="Main Portfolio Navigation">
+    <ul class="nav-list" id="nav-list">
+      
+      <!-- Liquid Indicator Capsule Wrapper -->
+      <div id="liquid-indicator" class="liquid-indicator">
+        <div id="liquid-capsule" class="liquid-capsule">
+          <div class="liquid-gloss"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Items -->
+      <li class="nav-item"><button class="nav-button active" data-index="0">Home</button></li>
+      <li class="nav-item"><button class="nav-button" data-index="1">Services</button></li>
+      <li class="nav-item"><button class="nav-button" data-index="2">About Us</button></li>
+      <li class="nav-item"><button class="nav-button" data-index="3">Blog</button></li>
+      <li class="nav-item"><button class="nav-button" data-index="4">Contact</button></li>
+    </ul>
+  </nav>
+
+  <!-- Interactive Demo Controls -->
+  <div class="showcase-controls">
+    <button class="control-btn" onclick="selectIndex(0)">Jump to Home</button>
+    <button class="control-btn" onclick="selectIndex(4)">Long-Distance Jump (Home → Contact)</button>
+    <button class="control-btn" onclick="selectIndex(1)">Step to Services</button>
+    <button class="control-btn" onclick="selectIndex(3)">Step to Blog</button>
+  </div>
+
+  <script>
+    const navButtons = document.querySelectorAll('.nav-button');
+    const indicator = document.getElementById('liquid-indicator');
+    const capsule = document.getElementById('liquid-capsule');
+    let currentIndex = 0;
+    let currentLeft = 0;
+
+    function selectIndex(index) {
+      if (index === currentIndex) return;
+      const targetBtn = navButtons[index];
+      if (targetBtn) targetBtn.click();
+    }
+
+    function updateIndicator(targetBtn, newIndex, animate = true) {
+      const targetLeft = targetBtn.offsetLeft;
+      const targetWidth = targetBtn.offsetWidth;
+      const distance = Math.abs(newIndex - currentIndex);
+      const isRight = newIndex > currentIndex;
+
+      if (animate && distance > 0) {
+        // Determine class based on movement distance and direction
+        let animClass = isRight ? 'moving-right-short' : 'moving-left-short';
+        if (distance >= 2) {
+          animClass = isRight ? 'moving-right-long' : 'moving-left-long';
+        }
+
+        capsule.className = 'liquid-capsule';
+        void capsule.offsetWidth; // Trigger reflow
+        capsule.classList.add(animClass);
+
+        setTimeout(() => {
+          capsule.classList.remove(animClass);
+        }, 650);
+      }
+
+      indicator.style.left = `${targetLeft}px`;
+      indicator.style.width = `${targetWidth}px`;
+      currentIndex = newIndex;
+      currentLeft = targetLeft;
+    }
+
+    navButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        navButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateIndicator(btn, idx, true);
+      });
+    });
+
+    // Initial positioning
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        updateIndicator(navButtons[0], 0, false);
+      }, 40);
+    });
+
+    window.addEventListener('resize', () => {
+      updateIndicator(navButtons[currentIndex], currentIndex, false);
+    });
+  </script>
+</body>
+</html>

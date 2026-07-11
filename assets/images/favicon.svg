@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <rect width="36" height="36" rx="6" fill="hsl(213,88%,52%)"/>
+  <!-- Circuit trace decoration -->
+  <line x1="8" y1="18" x2="14" y2="18" stroke="hsla(213,88%,52%,0.4)" stroke-width="1.5"/>
+  <line x1="22" y1="18" x2="28" y2="18" stroke="hsla(22,90%,52%,0.4)" stroke-width="1.5"/>
+  <!-- R letterform -->
+  <text
+    x="18" y="24"
+    font-family="'Space Grotesk', system-ui, sans-serif"
+    font-weight="700"
+    font-size="18"
+    fill="white"
+    text-anchor="middle"
+    dominant-baseline="auto"
+  >R</text>
+  <!-- Corner accent -->
+  <rect x="28" y="4" width="4" height="4" rx="1" fill="hsl(22,90%,52%)"/>
+</svg>
