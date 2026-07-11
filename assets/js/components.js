@@ -287,6 +287,10 @@
           mainContent.style.transform = '';
           mainContent.classList.remove('page-transitioning');
           isTransitioning = false;
+          if (typeof AOS !== 'undefined') {
+            AOS.refreshHard();
+            setTimeout(() => AOS.refresh(), 150);
+          }
         }, 260);
 
       } catch (err) {
@@ -354,6 +358,12 @@
     initStickyHeader();
     initMobileNav();
     initPageRouter();
+
+    if (typeof AOS !== 'undefined') {
+      setTimeout(() => AOS.refreshHard(), 50);
+      setTimeout(() => AOS.refresh(), 200);
+      setTimeout(() => AOS.refresh(), 500);
+    }
   }
 
   // Run when DOM is ready

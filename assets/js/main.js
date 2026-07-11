@@ -12,9 +12,13 @@
       AOS.init({
         duration: 600,
         once: true,
-        offset: 60,
+        offset: 30,
         easing: 'ease-out-cubic',
         disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      });
+      setTimeout(() => AOS.refreshHard(), 100);
+      window.addEventListener('load', () => {
+        if (typeof AOS !== 'undefined') AOS.refreshHard();
       });
     }
   }
