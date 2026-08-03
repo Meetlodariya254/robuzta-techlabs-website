@@ -1,0 +1,109 @@
+<footer id="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Brand Column -->
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo nav-logo" aria-label="Robuzta Techlabs">
+          <div class="nav-logo-mark" aria-hidden="true">R</div>
+          <div class="nav-logo-text">
+            <span class="nav-logo-name">Robuzta</span>
+            <span class="nav-logo-sub">Techlabs</span>
+          </div>
+        </a>
+        <p class="footer-tagline">
+          Ahmedabad's most trusted multi-brand device repair specialists. Fast, transparent, and backed by a genuine-parts warranty.
+        </p>
+        <nav aria-label="Social media links">
+          <div class="footer-socials">
+            <a href="https://www.facebook.com/robuztatechlabs/" class="footer-social" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.instagram.com/robuztatechlabs/" class="footer-social" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.youtube.com/@robuztatechlabs" class="footer-social" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.linkedin.com/company/robuztatechlabs" class="footer-social" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <p class="footer-col-title">Quick Links</p>
+        <nav aria-label="Footer navigation">
+          <ul class="footer-links" role="list">
+            <li><a href="index.html"    class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size:0.65rem;color:var(--c-copper)"></i> Home</a></li>
+            <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size:0.65rem;color:var(--c-copper)"></i> Services</a></li>
+            <li><a href="about.html"    class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size:0.65rem;color:var(--c-copper)"></i> About Us</a></li>
+            <li><a href="blog.html"     class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size:0.65rem;color:var(--c-copper)"></i> Blog</a></li>
+            <li><a href="contact.html"  class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size:0.65rem;color:var(--c-copper)"></i> Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Services Links -->
+      <div>
+        <p class="footer-col-title">Our Services</p>
+        <nav aria-label="Services navigation">
+          <ul class="footer-links" role="list">
+            <li><a href="services.html#laptop"  class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size:0.65rem;color:var(--c-copper)"></i> Laptop Repair</a></li>
+            <li><a href="services.html#phone"   class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size:0.65rem;color:var(--c-copper)"></i> Phone &amp; Tablet</a></li>
+            <li><a href="services.html#macbook" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size:0.65rem;color:var(--c-copper)"></i> MacBook Repair</a></li>
+            <li><a href="services.html#surface" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size:0.65rem;color:var(--c-copper)"></i> Microsoft Surface</a></li>
+            <li><a href="services.html#desktop" class="footer-link"><i class="fa-solid fa-chevron-right" aria-hidden="true" style="font-size:0.65rem;color:var(--c-copper)"></i> Desktop &amp; Gaming PC</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Contact Column -->
+      <div>
+        <p class="footer-col-title">Get In Touch</p>
+
+        <address style="font-style:normal;">
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span>103, First Floor, Sun South Winds,<br>Safal Parisar Rd, South Bopal,<br>Ahmedabad, Gujarat 380057</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <a href="tel:+919992452459">+91 999 245 2459</a>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <a href="mailto:info@robuzta.com">info@robuzta.com</a>
+          </div>
+        </address>
+
+        <div class="footer-hours">
+          <span class="footer-hours-dot" aria-hidden="true"></span>
+          <span>Open Daily · 11:00 AM – 7:00 PM</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        &copy; <span id="footer-year">2024</span> Robuzta Techlabs. All rights reserved.
+      </p>
+      <nav aria-label="Legal links">
+        <div class="footer-bottom-links">
+          <a href="#" class="footer-bottom-link">Privacy Policy</a>
+          <a href="#" class="footer-bottom-link">Terms of Service</a>
+          <a href="sitemap.xml" class="footer-bottom-link">Sitemap</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    // Update footer year automatically
+    const yearEl = document.getElementById('footer-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+  </script>
+</footer>
