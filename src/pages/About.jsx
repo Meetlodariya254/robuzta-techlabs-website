@@ -13,18 +13,22 @@ export default function About() {
       <SEO
         title="About Us — Certified Device Repair Laboratory | Robuzta Techlabs"
         description="Learn about Robuzta Techlabs, Ahmedabad's leading multi-brand device repair laboratory. Certified technicians, transparent pricing, state-of-the-art lab equipment."
-        canonical="https://robuzta.com/about"
+        canonical="https://robuzta.com/about.html"
       />
 
       <main id="main-content">
-        <section className="page-hero">
+        <section className="page-hero" aria-labelledby="page-title">
+          <div className="page-hero-bg" style={{ backgroundImage: "url('/assets/images/about-hero.png')" }}></div>
+          <div className="page-hero-overlay"></div>
           <div className="container">
-            <div className="breadcrumb">
-              <Link to="/">Home</Link>
-              <span className="breadcrumb-sep">/</span>
-              <span>About Us</span>
-            </div>
-            <h1 className="display-2" style={{ marginBottom: '1rem' }}>Engineered for Precision Repair</h1>
+            <nav aria-label="Breadcrumb">
+              <ol className="breadcrumb">
+                <li><Link to="/">Home</Link></li>
+                <span className="breadcrumb-sep">/</span>
+                <li aria-current="page">About Us</li>
+              </ol>
+            </nav>
+            <h1 className="display-2" id="page-title" style={{ marginBottom: '1rem' }}>Engineered for Precision Repair</h1>
             <p className="body-lg text-muted" style={{ maxWidth: '60ch' }}>
               Founded to end overpriced board swaps and unreliable repairs in Ahmedabad with transparent, lab-certified micro-soldering solutions.
             </p>

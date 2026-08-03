@@ -8,20 +8,24 @@ export default function BlogPost2() {
       <SEO
         title="Screen Crack vs. LCD Damage Comparison Guide | Robuzta Techlabs"
         description="Understand the difference between glass-only damage and full OLED panel failure on smartphones and laptops to save money on screen repairs."
-        canonical="https://robuzta.com/blog/screen-crack-vs-lcd"
+        canonical="https://robuzta.com/blog-post-2.html"
       />
 
       <main id="main-content">
-        <section className="page-hero">
+        <section className="page-hero" aria-labelledby="page-title">
+          <div className="page-hero-bg" style={{ backgroundImage: "url('/assets/images/blog-thumb-2.png')" }}></div>
+          <div className="page-hero-overlay"></div>
           <div className="container">
-            <div className="breadcrumb">
-              <Link to="/">Home</Link>
-              <span className="breadcrumb-sep">/</span>
-              <Link to="/blog">Blog</Link>
-              <span className="breadcrumb-sep">/</span>
-              <span>Display Repair</span>
-            </div>
-            <h1 className="display-2" style={{ marginBottom: '1rem' }}>Screen Crack vs. Internal LCD/OLED Damage</h1>
+            <nav aria-label="Breadcrumb">
+              <ol className="breadcrumb">
+                <li><Link to="/">Home</Link></li>
+                <span className="breadcrumb-sep">/</span>
+                <li><Link to="/blog">Blog</Link></li>
+                <span className="breadcrumb-sep">/</span>
+                <li aria-current="page">Display Repair</li>
+              </ol>
+            </nav>
+            <h1 className="display-2" id="page-title" style={{ marginBottom: '1rem' }}>Screen Crack vs. Internal LCD/OLED Damage</h1>
             <div className="blog-meta">
               <span className="blog-cat">DISPLAY REPAIR</span>
               <span>•</span>

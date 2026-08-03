@@ -8,20 +8,24 @@ export default function BlogPost1() {
       <SEO
         title="5 Signs Your Battery Needs Replacing | Robuzta Techlabs Blog"
         description="Learn the top 5 indicators that your smartphone, iPhone, or laptop lithium battery needs immediate replacement before causing hardware swelling or circuit damage."
-        canonical="https://robuzta.com/blog/battery-replacement"
+        canonical="https://robuzta.com/blog-post-1.html"
       />
 
       <main id="main-content">
-        <section className="page-hero">
+        <section className="page-hero" aria-labelledby="page-title">
+          <div className="page-hero-bg" style={{ backgroundImage: "url('/assets/images/blog-thumb-1.png')" }}></div>
+          <div className="page-hero-overlay"></div>
           <div className="container">
-            <div className="breadcrumb">
-              <Link to="/">Home</Link>
-              <span className="breadcrumb-sep">/</span>
-              <Link to="/blog">Blog</Link>
-              <span className="breadcrumb-sep">/</span>
-              <span>Battery Health</span>
-            </div>
-            <h1 className="display-2" style={{ marginBottom: '1rem' }}>5 Signs Your Phone or Laptop Battery Needs Replacing</h1>
+            <nav aria-label="Breadcrumb">
+              <ol className="breadcrumb">
+                <li><Link to="/">Home</Link></li>
+                <span className="breadcrumb-sep">/</span>
+                <li><Link to="/blog">Blog</Link></li>
+                <span className="breadcrumb-sep">/</span>
+                <li aria-current="page">Battery Health</li>
+              </ol>
+            </nav>
+            <h1 className="display-2" id="page-title" style={{ marginBottom: '1rem' }}>5 Signs Your Phone or Laptop Battery Needs Replacing</h1>
             <div className="blog-meta">
               <span className="blog-cat">BATTERY HEALTH</span>
               <span>•</span>

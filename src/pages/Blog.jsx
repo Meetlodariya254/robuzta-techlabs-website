@@ -13,18 +13,22 @@ export default function Blog() {
       <SEO
         title="Tech Repair Blog & Troubleshooting Guides | Robuzta Techlabs"
         description="Expert tech repair articles, battery maintenance tips, liquid damage emergency guides, and hardware troubleshooting by certified engineers."
-        canonical="https://robuzta.com/blog"
+        canonical="https://robuzta.com/blog.html"
       />
 
       <main id="main-content">
-        <section className="page-hero">
+        <section className="page-hero" aria-labelledby="page-title">
+          <div className="page-hero-bg" style={{ backgroundImage: "url('/assets/images/services-hero.png')" }}></div>
+          <div className="page-hero-overlay"></div>
           <div className="container">
-            <div className="breadcrumb">
-              <Link to="/">Home</Link>
-              <span className="breadcrumb-sep">/</span>
-              <span>Blog</span>
-            </div>
-            <h1 className="display-2" style={{ marginBottom: '1rem' }}>Tech Lab Blog & Guides</h1>
+            <nav aria-label="Breadcrumb">
+              <ol className="breadcrumb">
+                <li><Link to="/">Home</Link></li>
+                <span className="breadcrumb-sep">/</span>
+                <li aria-current="page">Blog</li>
+              </ol>
+            </nav>
+            <h1 className="display-2" id="page-title" style={{ marginBottom: '1rem' }}>Tech Lab Blog & Guides</h1>
             <p className="body-lg text-muted" style={{ maxWidth: '60ch' }}>
               Practical advice, maintenance tips, and diagnostic guides written by senior hardware engineers.
             </p>
